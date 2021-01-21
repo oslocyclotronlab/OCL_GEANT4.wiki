@@ -33,7 +33,7 @@ finally can stack them together and construct *R*.
 The whole geometry of the experimental setup at OCL using OSCAR has been
 implemented in Geant4, which is a library for simulating how particles
 travel through matter [2]. (More information on the implementation of the
-experimental setup can be found in Ref. [3# ## ].) To create the response
+experimental setup can be found in Ref.[3].) To create the response
 matrix, you need to simulate how monoenergetic incident *γ* rays
 interact with the experimental setup – which you can easily do in
 Geant4. What

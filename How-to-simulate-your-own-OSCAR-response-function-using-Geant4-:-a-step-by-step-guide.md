@@ -21,7 +21,7 @@ different ways, and thus the incoming photon spectrum and the detected
 photon spectrum deviate by the the detector array response function *R*.
 In order to correct the detected spectrum and obtain the incoming
 spectrum, a technique called unfolding is often used. This is further
-described in Ref.[1]. However, in order to unfold the detected photon
+described in Ref. [[Guttormsen1996]](#Guttormsen1996). However, in order to unfold the detected photon
 spectrum, *R* must be known. The process of simulating the response is
 separated in three steps: first, we must simulate what the detected
 photon spectrum looks like for a range of emitted photon energies. Then,
@@ -32,8 +32,8 @@ finally can stack them together and construct *R*.
 
 The whole geometry of the experimental setup at OCL using OSCAR has been
 implemented in Geant4, which is a library for simulating how particles
-travel through matter [2]. (More information on the implementation of the
-experimental setup can be found in Ref.[3].) To create the response
+travel through matter [[Geant4]](#Geant4). (More information on the implementation of the
+experimental setup can be found in Ref. [[Zeiser2020]](#Zeiser2020).) To create the response
 matrix, you need to simulate how monoenergetic incident *γ* rays
 interact with the experimental setup – which you can easily do in
 Geant4. What
@@ -135,7 +135,7 @@ enable-command to function in my `.bashrc` file though...)
 ### Cloning and building the OCL experimental setup
 
 The implemenation of the OCL experimental setup is available on GitHub
-(here: <https://github.com/oslocyclotronlab/OCL_GEANT4>). To clone and
+(here: [OCL/Geant4](https://github.com/oslocyclotronlab/OCL_GEANT4)). To clone and
 build the repository in your folder on isotop, do this (If you plan on
 significant changes, you should consider a fork instead):
 
@@ -150,8 +150,8 @@ significant changes, you should consider a fork instead):
 And then you should be set up!
 
 NB: If you are doing this on your private computer, you need to gave
-`git lfs` (large file storage) installed. Installation guide here:
-<https://docs.github.com/en/github/managing-large-files/installing-git-large-file-storage>,
+`git lfs` (large file storage) installed. Installation guide [here](
+https://docs.github.com/en/github/managing-large-files/installing-git-large-file-storage),
 and then do
 
 `git lfs pull`
@@ -222,12 +222,12 @@ ten times (`/run/beamOn 10`). (Try running it and see if you get the
 output ROOT file!)
 
 The OCL-specific macro commands (for changing LaBr<sub>3</sub>
-target-detectors distances, placement of SiRi etc) are found here:
-<https://htmlpreview.github.io/?https://github.com/oslocyclotronlab/OCL_GEANT4/blob/master/docs/_OCL_.html>
+target-detectors distances, placement of SiRi etc) are found [here](
+https://htmlpreview.github.io/?https://github.com/oslocyclotronlab/OCL_GEANT4/blob/master/docs/_OCL_.html).
 .
 
-A list of some useful Geant4 macro command are found here:
-<https://geant4-userdoc.web.cern.ch/UsersGuides/ForApplicationDeveloper/html/GettingStarted/generalParticleSource.html#macro-commands>.
+A list of some useful Geant4 macro command are found [here](
+https://geant4-userdoc.web.cern.ch/UsersGuides/ForApplicationDeveloper/html/GettingStarted/generalParticleSource.html#macro-commands).
 
 However, running this script by hand for a range of photon energies is
 not viable. Create a Python (or something else) script that runs Geant4
@@ -235,8 +235,8 @@ for the *E*<sub>inc</sub> you are interested in, for example
  ∈ \[50, 10000\] keV with 10 keV bins (You could also run with larger bins and then interpolate between
 them later). The file
 `Oscarbuild/grid_response.py` is one example, another is `execute_grid.py`
-found here:
-<https://github.com/dortheg/OCL_GEANT4/tree/master/OscarBuild>. (A very
+found [here](
+https://github.com/dortheg/OCL_GEANT4/tree/master/OscarBuild). (A very
 hacky non-parallelized script, where python manually writes a new macro
 script for each incoming energy, then runs it from the command line...
 but if it works, it ain’t stupid)
@@ -264,8 +264,8 @@ you could use `tmux`.
 
 If you need the visualisation, then you need to install and run
 everything locally. You need to have downloaded & installed `ROOT`,
-`XercesC` and `ICU`. Follow the guide for how to install Geant4 here:
-<http://www.hep.ucl.ac.uk/pbt/RadiotherapyWorkbook/index.php/Installing_Geant4>,
+`XercesC` and `ICU`. Follow the guide for how to install Geant4 [here](
+http://www.hep.ucl.ac.uk/pbt/RadiotherapyWorkbook/index.php/Installing_Geant4),
 but when running cmake use the following command (where you switch out
 the relevant parts):
 
@@ -299,8 +299,7 @@ For visualtisation purposes, we recommend QT visualisation.
 
 When you are done with the Geant4-simulations, you should have a lot of
 `.root` files. If you followed the example script, all are named in
-accordance to the naming convention:
-"grid_*\*energy\**keV_n*\*iterations\**.root".
+accordance to the naming convention: `grid_*\*energy\**keV_n*\*iterations\**.root`.
 
 I prefer to do the rest of these steps locally, so if you ran Geant4
 using isotop, please repeat the steps in **Cloning and building the OCL experimental setup** on
@@ -317,9 +316,7 @@ computer, run the following command:
 
 This will process all the `.root` files and save all the spectra in mama
 format, in the `mama_spectra` folder. There are two sets of spectra: the
-usual ones (labelled
-
-grid_*\*energy\**keV_n*\*iterations\**.root.m) and some with
+usual ones (labelled `grid_*\*energy\**keV_n*\*iterations\**.root.m`) and some with
 "FWHM"-extention to their name. As Geant4 doesn’t simulate elecronics,
 the simulated photon peaks are very sharp. In the FHWM-mama-files, the
 spectra have been smeared with the resolution of OSCAR to produce more
@@ -379,8 +376,8 @@ used it to unfold a photon spectrum :-)
 # References
 
 
-[1] M. Guttormsen, T. S. Tveter, L. Bergholt, F. Ingebretsen, and J. Rekstad: The unfolding of continuum y-ray spectra. Nucl. Instrum. Methods Phys. Res. A, volume 374:371–376 (1996). DOI: https://doi.org/10.1016/0168-9002(96)00197-0
+<a id="Guttormsen1996">*[Guttormsen1996]*</a>  M. Guttormsen, T. S. Tveter, L. Bergholt, F. Ingebretsen, and J. Rekstad: The unfolding of continuum y-ray spectra. Nucl. Instrum. Methods Phys. Res. A, volume 374:371–376 (1996). DOI: https://doi.org/10.1016/0168-9002(96)00197-0
 
-[2] S. Agostinelli et. al: Geant4 - a simulation toolkit. Physics Research A, volume 506:250–303 (2003). DOI: https://doi.org/10.1080/10506890701404297
+<a id="Geant4">*[Geant4]*</a>  S. Agostinelli et. al: Geant4 - a simulation toolkit. Physics Research A, volume 506:250–303 (2003). DOI: https://doi.org/10.1080/10506890701404297
 
-[3] F. Zeiser, G. Tveten, F. Bello Garrote, M. Guttormsen, A. Larsen, V. Ingeberg, A. Görgen, and S. Siem: The γ-ray energy response of the Oslo Scintillator Array OSCAR. Nucl. Instrum. Meth. A, volume 985:164678 (2021). DOI: https://doi.org/10.1016/j.nima.2020.164678
+<a id="Zeiser2020">*[Zeiser2020]*</a> F. Zeiser, G. Tveten, F. Bello Garrote, M. Guttormsen, A. Larsen, V. Ingeberg, A. Görgen, and S. Siem: The γ-ray energy response of the Oslo Scintillator Array OSCAR. Nucl. Instrum. Meth. A, volume 985:164678 (2021). DOI: https://doi.org/10.1016/j.nima.2020.164678

@@ -210,8 +210,6 @@ modify to your needs. An example of a geometry macro is given in
 /OCL/det/useCADTargetChamber true
 /OCL/det/useCADFrameOuter true
 /OCL/det/useCADSiRi true
-# in Franks measurement, he taped the source directly on the
-# wheel -- no
 /OCL/det/useCADTargetsOnWheel false
 ```
 

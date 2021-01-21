@@ -21,7 +21,9 @@ different ways, and thus the incoming photon spectrum and the detected
 photon spectrum deviate by the the detector array response function *R*.
 In order to correct the detected spectrum and obtain the incoming
 spectrum, a technique called unfolding is often used. This is further
-described in Ref. [[Guttormsen1996]](#Guttormsen1996). However, in order to unfold the detected photon
+described in Refs. [[Blobel2013]](#Blobel2013), 
+[[Choudalakis2012]](#Choudalakis2012) and 
+[[Guttormsen1996]](#Guttormsen1996). However, in order to unfold the detected photon
 spectrum, *R* must be known. The process of simulating the response is
 separated in three steps: 
 1. we must simulate what the detected
@@ -275,7 +277,7 @@ the simulation running, even if you are signed out, do the following:
 
 ```
 screen
-<*start simulartion, eg*> python execute_grid.py
+<*start simulation, eg*> python execute_grid.py
 <*Press Ctrl-A Ctr-D (detaches your screen)*>
 <*When you come back / sign in later, type*> screen
 ```
@@ -285,7 +287,7 @@ you could use `tmux`.
 
 ## B: Running Geant4 locally
 
-If you need the visualisation, then you need to install and run
+If you need the visualization, then you need to install and run
 everything locally. You need to have downloaded & installed `ROOT`,
 `XercesC` and `ICU`. Follow the guide for how to install Geant4 [here](
 http://www.hep.ucl.ac.uk/pbt/RadiotherapyWorkbook/index.php/Installing_Geant4),
@@ -294,28 +296,32 @@ the relevant parts):
 
 `cmake -D CMAKE_INTSTALL_PREFIX=/path/to/Geant4-install -D GEANT4_INSTALL_DATA=ON -D GEANT4_USE_OPENGL_X11=ON -D GEANT4_INSTALL_EXAMPLES=ON -D BUILD_SHARED_LIBS=ON -D XERCESC_ROOT_DIR=/path/to/xercesc-install GEANT4_USE_GDML=ON XERCESC_INCLUDE_DIR=/path/to/xercesc/include /path/to/geant4.10.0y`
 
-The OCL experimental setup files is written to work with Geant v.10.05,
-you must implement some minor changes if you have a later version of
-Geant4. E.g commenting out the `# include "G4OpticalProcessIndex.hh"` in
-`OCLPhysicsList.cc`, as this header is not a part of Geant4 v.10.06
-onwards (and is /by default/ not used, so you may safely remove it).
+*Further Notes*:  
+- Geant4 version:   
+    The OCL experimental setup files is written to work with Geant v.10.05,
+    you must implement some minor changes if you have a later version of
+    Geant4. E.g commenting out the `# include "G4OpticalProcessIndex.hh"` in
+    `OCLPhysicsList.cc`, as this header is not a part of Geant4 v.10.06
+    onwards (and is /by default/ not used, so you may safely remove it).
+- Visualization:  
+  For visualization purposes, we recommend QT:
+  `-D GEANT4_USE_QT=On`
+- Geometry:  
+    When changing the geometry (in the source code and not just using
+    the predefined macro commands), you have to check manually that things
+    still work! You should always run:
 
-*Note*:  
-When changing the geometry (in the source code and not just using
-the predefined macro commands), you have to check manually that things
-still work! You should always run:
+    `geometry/test/run`
 
-`geometry/test/run`
+    However, due to the implementation of the CAD files (have/should be
+    "parallel worlds"), overlaps between anything implemented in different
+    parallel worlds will not(!) be detected. The geometry is only checked as
+    ‘mass world‘ level. In practise, this means that you can have a big
+    overlap e.g. of the target chamber and the detectors, but
+    ‘geometry/test/run‘ will not detect this. One has to verify the absence
+    of the overlap manually (visually).
 
-However, due to the implementation of the CAD files (have/should be
-"parallel worlds"), overlaps between anything implemented in different
-parallel worlds will not(!) be detected. The geometry is only checked as
-‘mass world‘ level. In practise, this means that you can have a big
-overlap e.g. of the target chamber and the detectors, but
-‘geometry/test/run‘ will not detect this. One has to verify the absence
-of the overlap manually (visually).
 
-For visualtisation purposes, we recommend QT visualisation: `-D GEANT4_USE_QT=On`
 
 # Extracting the simulated spectra
 
@@ -430,7 +436,9 @@ Ref. [[Zeiser2020]](#Zeiser2020) contains more information on this.
 
 
 # References
+- <a id="Blobel2013">*[Blobel2013]*</a> Blobel, V. Unfolding. Data Analysis in High Energy Physics,  Wiley-VCH Verlag GmbH & Co. KGaA, 2013, 187-225. DOI: https://doi.org/10.1002/9783527653416.ch6 
 
+- <a id="Choudalakis2012">*[Choudalakis2012]*</a> G. Choudalakis, Fully bayesian unfolding. (2012) arXiv: http://arxiv.org/abs/1201.4612v4
 
 - <a id="Guttormsen1996">*[Guttormsen1996]*</a>  M. Guttormsen, T. S. Tveter, L. Bergholt, F. Ingebretsen, and J. Rekstad: The unfolding of continuum y-ray spectra. Nucl. Instrum. Methods Phys. Res. A, volume 374:371–376 (1996). DOI: https://doi.org/10.1016/0168-9002(96)00197-0
 

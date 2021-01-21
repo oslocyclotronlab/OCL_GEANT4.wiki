@@ -264,7 +264,7 @@ everything locally. You need to have downloaded & installed `ROOT`,
 but when running cmake use the following command (where you switch out
 the relevant parts):
 
-`cmake -D CMAKE_INTSTALL_PREFIX=/path/to/Geant4-install -D GEANT4_INSTALL_DATA=ON -D GEANT4_USE_OPENX11=ON -D GEANT4_INSTALL_EXAMPLES=ON -D BUILD_SHARED_LIBS=ON -D XERCESC_ROOT_DIR=/path/to/xercesc-install GEANT4_USE_GDML=ON XERCESC_INCLUDE_DIR=/path/to/xercesc/include /path/to/geant4.10.0y`
+`cmake -D CMAKE_INTSTALL_PREFIX=/path/to/Geant4-install -D GEANT4_INSTALL_DATA=ON -D GEANT4_USE_OPENGL_X11=ON -D GEANT4_INSTALL_EXAMPLES=ON -D BUILD_SHARED_LIBS=ON -D XERCESC_ROOT_DIR=/path/to/xercesc-install GEANT4_USE_GDML=ON XERCESC_INCLUDE_DIR=/path/to/xercesc/include /path/to/geant4.10.0y`
 
 The OCL experimental setup files is written to work with Geant v.10.05,
 you must implement some minor changes if you have a later version of

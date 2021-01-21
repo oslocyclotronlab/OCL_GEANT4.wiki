@@ -52,6 +52,9 @@ must measure photon sources of various energies (like <sup>60</sup>Co,
 <sup>133</sup>Ba) and compare the measured spectra to Geant4
 simulations.
 
+[[img/gamma_spec_true.png|alt=gamma_spec_true]]
+[[img/gamma_spec_fold.png|alt=gamma_spec_fold]]
+
 There’s some work before you’ll be able to simulate photons in Geant4,
 though. First, you need a way to run Geant4. There are a couple of ways
 to how you could do this:

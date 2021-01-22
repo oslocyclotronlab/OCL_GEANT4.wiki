@@ -210,8 +210,7 @@ modify to your needs. An example of a geometry macro is given in
 /OCL/det/useCADTargetChamber true
 /OCL/det/useCADFrameOuter true
 /OCL/det/useCADSiRi true
-# in Franks measurement, he taped the source directly on the
-# wheel -- no
+
 /OCL/det/useCADTargetsOnWheel false
 ```
 
@@ -320,7 +319,6 @@ the relevant parts):
     overlap e.g. of the target chamber and the detectors, but
     ‘geometry/test/run‘ will not detect this. One has to verify the absence
     of the overlap manually (visually).
-
 
 
 # Extracting the simulated spectra
